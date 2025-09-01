@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadhana Textiles — Shop Dresses</title>
+  <link rel="stylesheet" href="sadhana.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">ST</div>
+      <div>
+        <h1>Sadhana Textiles</h1>
+        <p class="sub">Quality fabrics • Affordable prices • India</p>
+      </div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:12px;align-items:center">
+      <div class="muted">Free shipping over ₹2,000</div>
+      <button id="cartBtn" class="btn">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="controls">
+      <div class="search">
+        <input id="search" type="text" placeholder="Search dresses, fabrics, e.g. 'lawn cotton'" />
+      </div>
+      <div style="width:160px">
+        <select id="priceFilter">
+          <option value="all">All prices</option>
+          <option value="0-999">Under ₹1,000</option>
+          <option value="1000-1999">₹1,000 - ₹1,999</option>
+          <option value="2000-4999">₹2,000 - ₹4,999</option>
+        </select>
+      </div>
+      <div class="filters">
+        <button id="clearFilters" class="btn ghost">Clear</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <section class="products">
+        <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:8px">
+          <div>
+            <h2 style="margin:0">Featured Dresses</h2>
+            <div class="muted">Handpicked selection from Sadhana Textiles</div>
+          </div>
+          <div class="muted">Showing <span id="showCount">0</span> items</div>
+        </div>
+
+        <div class="grid" id="productGrid">
+          <!-- Product cards will be generated dynamically -->
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h3 style="margin-top:0">Cart</h3>
+        <div id="cartList">
+          <div class="muted">Your cart is empty — add some beautiful fabrics!</div>
+        </div>
+        <hr />
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+          <div class="muted">Total</div>
+          <div style="font-weight:700">₹<span id="cartTotal">0</span></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button id="checkout" class="btn" style="flex:1">Checkout</button>
+          <button id="clearCart" class="btn ghost">Clear</button>
+        </div>
+        <hr />
+        <h4 style="margin:8px 0 6px 0">Suggestions</h4>
+        <div class="muted" id="suggestions">
+          Affordable lawn cotton suits — great for summer. Try mixing printed lawn with plain dupatta to keep costs down.
+        </div>
+      </aside>
+    </div>
+
+    <!-- Product modal -->
+    <template id="modalTpl">
+      <div class="modal-backdrop" id="modalRoot">
+        <div class="modal">
+          <div>
+            <div class="big-thumb" id="modalThumb">Image</div>
+          </div>
+          <div>
+            <button class="close" id="modalClose">×</button>
+            <h3 id="modalName"></h3>
+            <div class="muted" id="modalFabric"></div>
+            <div style="margin:12px 0;font-size:18px;font-weight:700">₹<span id="modalPrice"></span></div>
+            <p id="modalDesc" class="muted"></p>
+            <div style="display:flex;gap:8px;margin-top:14px">
+              <button id="modalAdd" class="btn">Add to cart</button>
+              <button id="modalClose2" class="btn ghost">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </main>
+
+  <footer>
+    © Sadhana Textiles — Prototype Store
+  </footer>
+
+  <script src="sadhana.js"></script>
+</body>
+</html>
